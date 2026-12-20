@@ -13,13 +13,13 @@ import streamlit as st
 DATA = Path(__file__).resolve().parents[1] / "data"
 
 # ---------------------------------------------------------------- palette ---
-SURFACE = "#111a2e"
-PAGE = "#0b1220"
-BORDER = "#1f2b45"
-TEXT = "#e6edf3"
-MUTED = "#9fb0c3"
-BLUE = "#338ced"      # series 1
-ORANGE = "#e76624"    # series 2
+SURFACE = "#110f1f"
+PAGE = "#07070d"
+BORDER = "#2b2548"
+TEXT = "#ece9f7"
+MUTED = "#a19dbb"
+BLUE = "#22e4ff"      # series 1 (neon cyan)
+ORANGE = "#9d6bff"    # series 2 (electric violet)
 GOOD = "#0aac23"      # status: favourable
 BAD = "#dc3c3d"       # status: unfavourable
 YEARS = [2011, 2012, 2013]
@@ -41,11 +41,29 @@ st.markdown(f"""
   table.fin {{ width:100%; border-collapse:collapse; font-size:0.90rem; font-variant-numeric: tabular-nums; }}
   table.fin th {{ color:{MUTED}; font-weight:500; text-align:right; padding:6px 10px; border-bottom:1px solid {BORDER}; }}
   table.fin th:first-child, table.fin td:first-child {{ text-align:left; }}
-  table.fin td {{ color:{TEXT}; text-align:right; padding:5px 10px; border-bottom:1px solid #16213a; }}
+  table.fin td {{ color:{TEXT}; text-align:right; padding:5px 10px; border-bottom:1px solid #1c1834; }}
   table.fin tr.total td {{ font-weight:700; border-top:1px solid {BORDER}; }}
   table.fin td.neg {{ color:#f2b8b8; }}
   .footer {{ color:{MUTED}; font-size:0.8rem; margin-top:1.5rem; }}
   div[data-testid="stTabs"] button p {{ font-size:0.98rem; }}
+  /* Neon Noir: matches the portfolio site */
+  [data-testid="stAppViewContainer"] {{
+    background:
+      radial-gradient(900px 500px at 8% -5%, rgba(157,107,255,.16), transparent 60%),
+      radial-gradient(900px 600px at 100% 110%, rgba(34,228,255,.12), transparent 60%),
+      linear-gradient(rgba(34,228,255,.04) 1px, transparent 1px) 0 0 / 44px 44px,
+      linear-gradient(90deg, rgba(34,228,255,.04) 1px, transparent 1px) 0 0 / 44px 44px,
+      {PAGE};
+    background-attachment: fixed;
+  }}
+  [data-testid="stHeader"] {{ background: rgba(7,7,13,.6); }}
+  h1 span, h2 span, h1:not(:has(span)), h2:not(:has(span)) {{ background: linear-gradient(90deg, #22e4ff, #9d6bff 60%, #4f8bff); -webkit-background-clip: text;
+        background-clip: text; color: transparent !important; -webkit-text-fill-color: transparent; }}
+  .kpi {{ box-shadow: inset 0 0 0 1px rgba(34,228,255,.04); transition: border-color .2s, box-shadow .2s; }}
+  .kpi:hover {{ border-color:#9d6bff; box-shadow: 0 0 20px rgba(157,107,255,.25); }}
+  .kpi .value {{ text-shadow: 0 0 14px rgba(34,228,255,.35); }}
+  .insight {{ border-left-color:#9d6bff; }}
+  div[data-testid="stTabs"] button[aria-selected="true"] p {{ color:#22e4ff; text-shadow: 0 0 10px rgba(34,228,255,.5); }}
 </style>
 """, unsafe_allow_html=True)
 
@@ -88,13 +106,13 @@ def style(fig: go.Figure, height: int = 330, legend: bool = False) -> go.Figure:
         height=height, margin=dict(l=8, r=12, t=8, b=8),
         paper_bgcolor=SURFACE, plot_bgcolor=SURFACE,
         font=dict(color=MUTED, size=12),
-        hoverlabel=dict(bgcolor="#1b2740", bordercolor=BORDER, font=dict(color=TEXT)),
+        hoverlabel=dict(bgcolor="#1a1630", bordercolor=BORDER, font=dict(color=TEXT)),
         showlegend=legend,
         legend=dict(orientation="h", y=1.08, x=0, font=dict(color=TEXT), bgcolor="rgba(0,0,0,0)"),
         hovermode="x unified",
     )
     fig.update_xaxes(showgrid=False, linecolor=BORDER, tickfont=dict(color=MUTED))
-    fig.update_yaxes(gridcolor=BORDER, zeroline=True, zerolinecolor="#2a3a5c", tickfont=dict(color=MUTED))
+    fig.update_yaxes(gridcolor=BORDER, zeroline=True, zerolinecolor="#3a3366", tickfont=dict(color=MUTED))
     return fig
 
 
