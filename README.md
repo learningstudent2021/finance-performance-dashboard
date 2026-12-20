@@ -2,7 +2,7 @@
 
 **P&L, budget-vs-actual and margin analysis on a SQL Server data warehouse — built in T-SQL, Power BI (DAX) and Python (Streamlit).**
 
-🔗 **Live dashboard:** _add your Streamlit link here_ · 💼 **Portfolio:** [learningstudent2021.github.io/MY-PORTFOLIO-26](https://learningstudent2021.github.io/MY-PORTFOLIO-26/)
+🔗 **Live dashboard:** [finance-performance-dashboard.streamlit.app](https://finance-performance-dashboard.streamlit.app)] · 💼 **Portfolio:** [learningstudent2021.github.io/MY-PORTFOLIO-26](https://learningstudent2021.github.io/MY-PORTFOLIO-26/)
 
 ![Executive P&L page](screenshots/streamlit_01_executive_pnl.png)
 
