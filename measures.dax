@@ -1,0 +1,38 @@
+// Finance Performance Dashboard - DAX measures (table: _Measures)
+// Fact tables: FinanceFact (rpt.vw_FinanceFact), BudgetVsActual (rpt.vw_BudgetVsActual), Sales (rpt.vw_Sales)
+// Sign convention: SignedUSD is + for income and - for costs.
+
+// ---------- P&L ----------
+Actual = CALCULATE ( SUM ( FinanceFact[SignedUSD] ), FinanceFact[Scenario] = "Actual" )
+Net Sales = CALCULATE ( [Actual], FinanceFact[PnLOrder] IN { 1, 2 } )
+Gross Profit = CALCULATE ( [Actual], FinanceFact[PnLOrder] IN { 1, 2, 3 } )
+Gross Margin % = DIVIDE ( [Gross Profit], [Net Sales] )
+Operating Costs = - CALCULATE ( [Actual], FinanceFact[PnLOrder] IN { 4, 5, 6 } )
+Operating Profit = CALCULATE ( [Actual], FinanceFact[PnLOrder] IN { 1, 2, 3, 4, 5, 6 } )
+Operating Margin % = DIVIDE ( [Operating Profit], [Net Sales] )
+Net Income = [Actual]
+Net Income YTD = TOTALYTD ( [Net Income], 'Date'[Date] )
+Net Income PY = CALCULATE ( [Net Income], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+Net Income YoY % = DIVIDE ( [Net Income] - [Net Income PY], [Net Income PY] )
+
+// ---------- Budget vs actual ----------
+BvA Actual = SUM ( BudgetVsActual[ActualUSD] )
+BvA Budget = SUM ( BudgetVsActual[BudgetUSD] )
+Variance = [BvA Actual] - [BvA Budget]
+Variance % = DIVIDE ( [Variance], ABS ( [BvA Budget] ) )
+
+// ---------- Sales ----------
+Sales Revenue = SUM ( Sales[Revenue] )
+Sales Gross Margin = SUM ( Sales[GrossMargin] )
+Sales GM % = DIVIDE ( [Sales Gross Margin], [Sales Revenue] )
+Units Sold = SUM ( Sales[Quantity] )
+Revenue PY = CALCULATE ( [Sales Revenue], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+Revenue YoY % = DIVIDE ( [Sales Revenue] - [Revenue PY], [Revenue PY] )
+
+// ---------- Date table (Modeling > New table) ----------
+// Date =
+// ADDCOLUMNS (
+//     CALENDAR ( DATE ( 2010, 12, 1 ), DATE ( 2014, 1, 31 ) ),
+//     "Year", YEAR ( [Date] ), "MonthNo", MONTH ( [Date] ), "Month", FORMAT ( [Date], "MMM" ),
+//     "YearMonth", FORMAT ( [Date], "YYYY-MM" ), "Quarter", "Q" & QUARTER ( [Date] )
+// )
